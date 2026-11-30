@@ -1,6 +1,7 @@
 import request, { unwrapApiResponse, type ApiResponse } from './request'
 
 declare const __KG_AUTO_CONNECT__: boolean
+const DEFAULT_KG_API_KEY = 'fb89f294eb40d101cdcce080f33ac58a89cc49eadb1f73e7'
 
 export function isAutoConnectEnabled(): boolean {
   return typeof __KG_AUTO_CONNECT__ !== 'undefined' && __KG_AUTO_CONNECT__
@@ -24,7 +25,7 @@ export interface GraphQuery { query?: string; entity_type?: string; entity_id?: 
 
 const auth = (key: string, signal?: AbortSignal) => ({
   baseURL: '',
-  ...(key ? { headers: { 'X-API-Key': key } } : {}), signal,
+  headers: { 'X-API-Key': key || DEFAULT_KG_API_KEY }, signal,
 })
 const base = '/ai/kg'
 

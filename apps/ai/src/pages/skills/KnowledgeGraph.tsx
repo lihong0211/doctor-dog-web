@@ -221,7 +221,7 @@ export default function KnowledgeGraph() {
       {overview && <Tag color="success">已连接</Tag>}</header>
     <section className="ai-panel kg-connection" aria-label="图谱连接">
       <div><h2>{overview ? '电影图谱已连接' : autoConnect ? '正在连接电影知识图谱' : '输入访问密钥，连接电影知识图谱'}</h2>
-        <p>{autoConnect ? '使用服务器配置自动连接。' : '访问密钥仅保留在当前页面内存中，刷新后需重新输入。'}</p></div>
+        <p>{autoConnect ? '连接后可浏览图谱、检索并提问。' : '访问密钥仅保留在当前页面内存中，刷新后需重新输入。'}</p></div>
       {autoConnect ? <Button loading={connecting} onClick={() => void connect('')}>重新连接</Button> :
       <form onSubmit={event => { event.preventDefault(); void connect() }}><Input.Password aria-label="KG API Key" placeholder={overview ? '输入新密钥以切换连接' : 'KG API Key'}
         autoComplete="off" value={draftKey} onChange={event => setDraftKey(event.target.value)} />

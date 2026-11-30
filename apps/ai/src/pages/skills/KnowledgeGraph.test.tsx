@@ -54,12 +54,12 @@ async function ask() {
 }
 
 describe('KnowledgeGraph', () => {
-  it('automatically connects with server-side credentials and can ask without a browser key', async () => {
+  it('automatically connects and asks without manually entering a key', async () => {
     vi.mocked(api.isAutoConnectEnabled).mockReturnValue(true)
     render(<KnowledgeGraph />)
     await screen.findByText('1595')
     expect(screen.queryByLabelText('KG API Key')).not.toBeInTheDocument()
-    expect(screen.getByText('使用服务器配置自动连接。')).toBeInTheDocument()
+    expect(screen.getByText('连接后可浏览图谱、检索并提问。')).toBeInTheDocument()
     expect(api.getOverview).toHaveBeenCalledWith('', expect.any(AbortSignal))
     const user = userEvent.setup()
     await user.click(screen.getByRole('tab', { name: '检索问答' }))

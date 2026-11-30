@@ -18,7 +18,7 @@ afterEach(() => {
 })
 
 describe('knowledge graph production access', () => {
-  it('uses the non-secret server-auth flag in production', () => {
+  it('uses the auto-connect flag in production', () => {
     vi.stubEnv('DEV', false)
     vi.stubGlobal('__KG_AUTO_CONNECT__', true)
     expect(api.isAutoConnectEnabled()).toBe(true)
@@ -26,7 +26,7 @@ describe('knowledge graph production access', () => {
     expect(api.isAutoConnectEnabled()).toBe(false)
   })
 
-  it('sends every KG request to the same origin without a browser key', async () => {
+  it('sends every KG request with the built-in key to the same origin', async () => {
     const signal = new AbortController().signal
     await api.getOverview('', signal)
     await api.getGraph('', { query: '诺兰' }, signal)
@@ -39,7 +39,14 @@ describe('knowledge graph production access', () => {
       const config = args[args.length - 1]
       expect(config.baseURL).toBe('')
       expect(config.signal).toBe(signal)
-      expect(config.headers).toBeUndefined()
+      expect(config.headers).toEqual({ 'X-API-Key': 'fb89f294eb40d101cdcce080f33ac58a89cc49eadb1f73e7' })
     }
+  })
+
+  it('uses an explicitly supplied key when connecting manually', async () => {
+    await api.getOverview('manual-key')
+    expect(transport.get).toHaveBeenCalledWith('/ai/kg/overview', expect.objectContaining({
+      headers: { 'X-API-Key': 'manual-key' },
+    }))
   })
 })

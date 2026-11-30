@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, fileURLToPath(new URL('../..', import.meta.url)), '')
-  const localAutoConnect = command === 'serve' && mode !== 'test' && Boolean(env.KG_API_KEY)
+  const localAutoConnect = command === 'serve' && mode !== 'test'
   const productionAutoConnect = command === 'build' && env.KG_PROXY_AUTH_ENABLED === 'true'
   return {
   base: '/ai/',
@@ -26,7 +26,6 @@ export default defineConfig(({ command, mode }) => {
       '/ai/kg': {
         target: 'http://localhost:3001',
         changeOrigin: true,
-        headers: env.KG_API_KEY ? { 'X-API-Key': env.KG_API_KEY } : undefined,
       },
       '/ai': {
         target: 'http://localhost:3001',
